@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny; signed URLs from the FastAPI backend gate actual access.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

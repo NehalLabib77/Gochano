@@ -1,0 +1,47 @@
+# Existing technical service name retained for deployment compatibility.
+# User-facing brand is Gochano; renaming this service is optional.
+services:
+  - type: web
+    name: ekthikana-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: ""
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_B64
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.7-flash
+      - key: MAX_UPLOAD_MB
+        value: "15"
+      - key: USER_STORAGE_LIMIT_MB
+        value: "100"
+      - key: UPLOAD_DAILY_LIMIT
+        value: "10"
+      - key: SIGNED_URL_TTL_SECONDS
+        value: "900"
+      - key: AI_DAILY_LIMIT
+        value: "30"
+      - key: ROUTING_PROVIDER
+        value: osrm
+      - key: OSRM_BASE_URL
+        value: https://router.project-osrm.org
+      - key: NOMINATIM_BASE_URL
+        value: https://nominatim.openstreetmap.org
+      - key: ROUTING_USER_AGENT
+        sync: false
+      - key: COMMUTE_ML_MIN_TOTAL_REPORTS
+        value: "500"
+      - key: COMMUTE_ML_MIN_MODE_REPORTS
+        value: "150"
